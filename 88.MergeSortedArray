@@ -1,0 +1,16 @@
+class Solution {
+    public void merge(int[] nums1, int m, int[] nums2, int n) {       //nums1 has m+n space, m is number of elements is nums1, nums2 is the array containing n elements.
+        int i = m-1;           // i points to the last element of num1 i.e, not the last position of nums1, but the last valid element of nums1.
+        int j = n-1;          // j points at the last position of nums2
+        int k = m+n-1;       // k points at the last Position of the final sorted array
+        //how to merge//
+        while(j>=0){
+            if(i>=0 && nums1[i] > nums2[j]){
+                nums1[k--] = nums1[i--];
+            }
+            else{
+                nums1[k--] = nums2[j--];
+            }
+        }
+    }
+} (my logic before understanding the solution was correct but the t.c. was more soo hehe)
